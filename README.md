@@ -221,31 +221,6 @@ The application supports up to 500 workspace entries,
 including files and folders, subject to application and
 browser storage limits.
 
----
-
-## Screenshots
-
-### SmartCompiler IDE
-
-![SmartCompiler IDE](docs/screenshots/ide.png)
-
-### Interactive Execution Visualization
-
-![Execution Visualization](docs/screenshots/visualizer.png)
-
-### AI Code Assistant
-
-![AI Code Assistant](docs/screenshots/ai-assistant.png)
-
-### Intelligent Debug Assistant
-
-![Debug Assistant](docs/screenshots/debugger.png)
-
-### Persistent Workspace
-
-![Workspace Explorer](docs/screenshots/workspace.png)
-
----
 
 ## System Architecture
 
