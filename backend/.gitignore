@@ -1,8 +1,25 @@
-# Environment variables — NEVER commit this file
-.env
-
 # Dependencies
 node_modules/
 
-# Temp files
+# Build files
+dist/
+build/
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Temporary execution files
 tmp/
+uploads/
+
+# Logs
+*.log
+
+# Hosting
+.vercel/
+
+# System files
+.DS_Store
+Thumbs.db

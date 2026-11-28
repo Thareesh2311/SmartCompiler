@@ -1,7 +1,76 @@
+
+# ========================================
+# SMARTCOMPILER 4.1 - GIT IGNORE
+# ========================================
+
+# Dependencies
 node_modules/
+**/node_modules/
+
+# Production builds
+dist/
+**/dist/
+build/
+**/build/
+
+# Environment variables
 .env
 .env.*
+**/.env
+**/.env.*
+
+# Environment templates
 !.env.example
-dist/
-build/
+!**/.env.example
+
+# Private credentials
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Generated compiler assets
+/frontend/public/compiler/
+/frontend/public/parsers/
+
+# Logs
 *.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Cache and coverage
+.vite/
+.cache/
+coverage/
+.eslintcache
+
+# IDE configuration
+.vscode/
+.idea/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Deployment metadata
+.vercel/
+.netlify/
+
+# Temporary files
+*.tmp
+*.bak
+*.backup
+
+# Local backups
+backups/
+SmartCompiler-Backups/
+SmartCompiler-Workspace-*.zip
+
+# Audit reports
+audit-report*.txt
+SmartCompiler-audit-report.txt
+
+/frontend/java-debug/
+/java-backup/

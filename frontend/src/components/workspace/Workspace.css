@@ -1,0 +1,755 @@
+
+/* ========================================
+   SMARTCOMPILER 4.1 WORKSPACE
+======================================== */
+
+.ws-explorer {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+  color: var(--text);
+  background: var(--sidebar);
+  border-top: 1px solid var(--border);
+}
+
+.ws-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 5px;
+  padding: 10px 8px;
+  flex-shrink: 0;
+}
+
+.ws-heading > span {
+  font-size: 10px;
+  font-weight: 650;
+  letter-spacing: 0.5px;
+  color: var(--secondary);
+}
+
+.ws-heading-actions {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.ws-icon-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 25px;
+  height: 25px;
+  padding: 0;
+  color: var(--muted);
+  background: transparent;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.ws-icon-button:hover:not(:disabled) {
+  color: var(--text);
+  background: var(--surface-hover);
+}
+
+.ws-icon-button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* SEARCH */
+
+.ws-search {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 8px 10px;
+  padding: 3px 7px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--surface);
+  color: var(--muted);
+  min-height: 30px;
+}
+
+.ws-search input {
+  flex: 1;
+  min-width: 0;
+  padding: 5px 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--text);
+  font-size: 11px;
+}
+
+.ws-search:focus-within {
+  border-color: var(--accent);
+}
+
+/* ROOT */
+
+.ws-root {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 10px;
+  width: 100%;
+  border: none;
+  color: var(--secondary);
+  background: transparent;
+  text-align: left;
+  font-size: 10px;
+  font-weight: 650;
+  letter-spacing: 0.3px;
+  cursor: pointer;
+}
+
+.ws-root.selected {
+  background: var(--surface-active);
+}
+
+.ws-root svg {
+  color: #dcb67a;
+  flex-shrink: 0;
+}
+
+/* FILE TREE */
+
+.ws-tree {
+  flex: 1;
+  min-height: 80px;
+  overflow: auto;
+  padding: 3px 0 12px;
+}
+
+.ws-tree-row {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding-right: 4px;
+  min-height: 29px;
+  min-width: 0;
+}
+
+.ws-tree-row:hover {
+  background: var(--surface-hover);
+}
+
+.ws-tree-row.selected {
+  background: var(--surface-active);
+  box-shadow: inset 2px 0 var(--accent);
+}
+
+.ws-tree-main {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  min-height: 29px;
+  border: none;
+  background: transparent;
+  text-align: left;
+  padding: 3px 0;
+  color: var(--secondary);
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.ws-tree-main svg {
+  flex-shrink: 0;
+}
+
+.ws-node-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ws-tree-row.selected .ws-node-name {
+  color: var(--text);
+}
+
+.ws-folder-icon {
+  color: #dcb67a;
+}
+
+.ws-tree-indent {
+  width: 13px;
+  flex-shrink: 0;
+}
+
+.ws-tree-row > .ws-icon-button {
+  opacity: 0.65;
+}
+
+.ws-tree-row:hover > .ws-icon-button,
+.ws-tree-row:focus-within > .ws-icon-button {
+  opacity: 1;
+}
+
+/* NODE OPTIONS */
+
+.ws-node-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  margin: 3px 6px;
+  padding: 5px;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  background: var(--surface);
+}
+
+.ws-node-menu button {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  border: none;
+  border-radius: 3px;
+  background: transparent;
+  color: var(--secondary);
+  padding: 8px;
+  text-align: left;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.ws-node-menu button:hover {
+  background: var(--surface-hover);
+  color: var(--text);
+}
+
+.ws-node-menu button.danger {
+  color: var(--red);
+}
+
+/* SEARCH RESULTS */
+
+.ws-search-count {
+  padding: 8px 10px;
+  font-size: 10px;
+  color: var(--muted);
+}
+
+.ws-search-path {
+  padding: 2px 10px 7px 30px;
+  color: var(--muted);
+  font-size: 9px;
+  overflow-wrap: anywhere;
+}
+
+/* EMPTY STATE */
+
+.ws-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 22px 12px;
+  text-align: center;
+  font-size: 11px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.ws-empty svg {
+  color: var(--accent);
+}
+
+/* STORAGE FOOTER */
+
+.ws-footer {
+  padding: 10px;
+  border-top: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+.ws-storage-status {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--secondary);
+  font-size: 10px;
+}
+
+.ws-storage-status > span {
+  flex: 1;
+}
+
+.ws-footer small {
+  display: block;
+  color: var(--muted);
+  font-size: 10px;
+  margin-top: 5px;
+}
+
+.ws-error {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  margin: 5px 8px 10px;
+  padding: 8px;
+  border: 1px solid var(--border);
+  border-left: 2px solid var(--red);
+  border-radius: 4px;
+  color: var(--red);
+  font-size: 11px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.ws-error > svg {
+  flex-shrink: 0;
+}
+
+.ws-error > span {
+  flex: 1;
+}
+
+/* EDITOR TABS */
+
+.ws-tabs {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  align-items: stretch;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: thin;
+}
+
+.ws-tab {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  min-width: 110px;
+  max-width: 210px;
+  height: 36px;
+  border-right: 1px solid var(--border);
+  border-top: 2px solid transparent;
+  background: var(--header);
+}
+
+.ws-tab.active {
+  background: var(--editor);
+  border-top-color: var(--accent);
+}
+
+.ws-tab-main {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  border: none;
+  background: transparent;
+  color: var(--secondary);
+  padding: 0 8px 0 12px;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.ws-tab-main svg {
+  flex-shrink: 0;
+}
+
+.ws-tab-main span {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.ws-tab.active .ws-tab-main {
+  color: var(--text);
+}
+
+.ws-tab-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 23px;
+  height: 23px;
+  margin-right: 5px;
+  padding: 0;
+  border: none;
+  border-radius: 4px;
+  color: var(--muted);
+  background: transparent;
+  cursor: pointer;
+}
+
+.ws-tab-close:hover {
+  background: var(--surface-hover);
+  color: var(--text);
+}
+
+.ws-no-tabs {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.ws-editor-empty {
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 24px;
+  background: var(--editor);
+  color: var(--muted);
+  text-align: center;
+  font-size: 12px;
+}
+
+/* MODALS */
+
+.ws-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(0, 0, 0, 0.55);
+}
+
+.ws-modal {
+  width: 100%;
+  max-width: 400px;
+  padding: 20px;
+  color: var(--text);
+  background: var(--panel);
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  box-shadow: 0 15px 45px rgba(0,0,0,.25);
+}
+
+.ws-modal-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+  font-size: 14px;
+}
+
+.ws-modal label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--secondary);
+}
+
+.ws-modal input,
+.ws-modal select {
+  width: 100%;
+  min-width: 0;
+  padding: 10px;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  font-size: 12px;
+}
+
+.ws-modal input:focus,
+.ws-modal select:focus {
+  outline: 1px solid var(--accent);
+  border-color: var(--accent);
+}
+
+.ws-modal > small {
+  display: block;
+  margin-top: 10px;
+  line-height: 1.6;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.ws-modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 22px;
+}
+
+.ws-primary,
+.ws-secondary {
+  border-radius: 5px;
+  padding: 9px 16px;
+  font-size: 12px;
+  cursor: pointer;
+  border: 1px solid var(--border);
+}
+
+.ws-primary {
+  background: #2563eb;
+  border-color: #2563eb;
+  color: #ffffff;
+}
+
+.ws-secondary {
+  background: var(--surface);
+  color: var(--secondary);
+}
+
+.ws-dialog-error {
+  color: var(--red);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.ws-explorer button:disabled,
+.ws-tabs button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.ws-explorer button:focus-visible,
+.ws-tabs button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+/* EXISTING IDE INTEGRATION */
+
+.sc-app .explorer {
+  min-height: 0;
+}
+
+.sc-app .explorer > .explorer-footer {
+  flex-shrink: 0;
+}
+
+.sc-app .editor-tabs {
+  min-width: 0;
+}
+
+@media (max-width: 900px) {
+  .ws-tree {
+    max-height: 340px;
+  }
+
+  .ws-tab {
+    min-width: 100px;
+  }
+}
+
+
+/* ========================================
+   SMARTCOMPILER 4.1 SIDEBAR LAYOUT FIX
+======================================== */
+
+.sc-app .explorer {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  height: 100%;
+  overflow: hidden;
+}
+
+/* Keep existing explorer sections fixed */
+
+.sc-app .explorer-heading,
+.sc-app .explorer-section {
+  flex-shrink: 0;
+}
+
+/* Remove the overlapping runtime card */
+
+.sc-app .explorer-footer {
+  position: static !important;
+  display: none !important;
+}
+
+/* Give remaining space to the workspace */
+
+.sc-app .ws-explorer {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 0;
+  min-height: 0;
+  min-width: 0;
+  overflow: hidden;
+}
+
+/* Only the folder tree should scroll */
+
+.sc-app .ws-tree {
+  flex: 1 1 0;
+  min-height: 0;
+  max-height: none;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: thin;
+}
+
+/* Keep workspace controls visible */
+
+.sc-app .ws-heading,
+.sc-app .ws-search,
+.sc-app .ws-root,
+.sc-app .ws-footer {
+  flex-shrink: 0;
+}
+
+/* Compact language navigation */
+
+.sc-app .explorer-section {
+  padding-top: 8px;
+  padding-bottom: 8px;
+}
+
+.sc-app .language-item {
+  min-height: 34px;
+  padding-top: 7px;
+  padding-bottom: 7px;
+}
+
+/* Compact workspace footer */
+
+.sc-app .ws-footer {
+  position: static;
+  background: var(--sidebar);
+  padding: 8px 10px;
+  border-top: 1px solid var(--border);
+}
+
+/* Clean scrollbar */
+
+.ws-tree::-webkit-scrollbar {
+  width: 5px;
+}
+
+.ws-tree::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.ws-tree::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 5px;
+}
+
+
+/* ========================================
+   SMARTCOMPILER 4.1 - FULL WORKSPACE SIDEBAR
+======================================== */
+
+/* Full-height explorer */
+.sc-app .explorer {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  min-height: 0;
+  height: 100%;
+  overflow: hidden;
+}
+
+/* Hide redundant language and current file sections */
+.sc-app .explorer > .explorer-section {
+  display: none !important;
+}
+
+/* Hide old runtime card */
+.sc-app .explorer > .explorer-footer {
+  display: none !important;
+}
+
+/* Keep explorer heading visible */
+.sc-app .explorer-heading {
+  flex-shrink: 0;
+  padding: 12px;
+}
+
+/* Give workspace all remaining space */
+.sc-app .ws-explorer {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 0;
+  width: 100%;
+  min-height: 0;
+  min-width: 0;
+  overflow: hidden;
+}
+
+/* Make the folder tree independently scrollable */
+.sc-app .ws-tree {
+  flex: 1 1 0;
+  height: auto;
+  min-height: 0;
+  max-height: none !important;
+  overflow-y: auto !important;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  padding-bottom: 15px;
+}
+
+/* Keep workspace controls visible */
+.sc-app .ws-heading,
+.sc-app .ws-search,
+.sc-app .ws-root {
+  flex-shrink: 0;
+}
+
+/* Keep storage footer at the bottom */
+.sc-app .ws-footer {
+  position: static;
+  flex-shrink: 0;
+  margin-top: 0;
+  padding: 10px;
+  background: var(--sidebar);
+  border-top: 1px solid var(--border);
+}
+
+/* Improve file and folder spacing */
+.sc-app .ws-tree-row {
+  min-height: 32px;
+}
+
+.sc-app .ws-tree-main {
+  min-height: 32px;
+  font-size: 12px;
+}
+
+/* Workspace toolbar */
+.sc-app .ws-heading {
+  padding: 12px 8px;
+}
+
+.sc-app .ws-heading-actions {
+  gap: 3px;
+}
+
+/* Scrollbar styling */
+.sc-app .ws-tree::-webkit-scrollbar {
+  width: 6px;
+}
+
+.sc-app .ws-tree::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.sc-app .ws-tree::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 6px;
+}
+
+.sc-app .ws-tree::-webkit-scrollbar-thumb:hover {
+  background: var(--muted);
+}
