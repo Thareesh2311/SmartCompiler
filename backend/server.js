@@ -61,37 +61,108 @@ if (process.env.RENDER === "true") {
   app.set("trust proxy", 1);
 }
 
+
 // ========================================
 // CORS CONFIGURATION
 // ========================================
 
-const allowedOrigins = (
+const configuredOrigins =
   process.env.CLIENT_URL ||
-  "http://localhost:5173,http://localhost:4173"
-)
-  .split(",")
-  .map((origin) => origin.trim())
-  .filter(Boolean);
+  (
+    process.env.NODE_ENV === "production"
+      ? ""
+      : "http://localhost:5173,http://localhost:4173"
+  );
+
+const allowedOrigins = new Set(
+  configuredOrigins
+    .split(",")
+    .map((value) => value.trim())
+    .filter(Boolean)
+    .map((value) => {
+      try {
+        const url = new URL(value);
+
+        if (
+          url.protocol !== "https:" &&
+          url.protocol !== "http:"
+        ) {
+          throw new Error("Invalid protocol");
+        }
+
+        return url.origin;
+
+      } catch {
+        console.warn(
+          "[CORS] Invalid configured origin ignored."
+        );
+
+        return null;
+      }
+    })
+    .filter(Boolean)
+);
+
+console.log("================================");
+console.log("CORS ALLOWED ORIGINS:");
+
+if (allowedOrigins.size === 0) {
+  console.warn(
+    "[CORS] No frontend origins configured."
+  );
+}
+
+for (const origin of allowedOrigins) {
+  console.log(`  - ${origin}`);
+}
+
+console.log("================================");
 
 app.use(
   cors({
     origin(origin, callback) {
-      if (!origin || allowedOrigins.includes(origin)) {
+
+      // Allow server-to-server requests
+      // and requests without an Origin header.
+      if (!origin) {
         return callback(null, true);
       }
 
-      const error = new Error("Origin not allowed");
+      // Allow only explicitly configured origins.
+      if (allowedOrigins.has(origin)) {
+        return callback(null, true);
+      }
+
+      console.warn(
+        "[CORS] Rejected origin:",
+        JSON.stringify(origin).slice(0, 300)
+      );
+
+      const error = new Error(
+        "Origin not allowed"
+      );
 
       error.status = 403;
 
       return callback(error);
     },
 
-    methods: ["GET", "POST", "OPTIONS"],
+    methods: [
+      "GET",
+      "POST",
+      "OPTIONS",
+    ],
 
-    allowedHeaders: ["Content-Type"],
+    allowedHeaders: [
+      "Content-Type",
+    ],
+
+    maxAge: 600,
+
+    optionsSuccessStatus: 204,
   })
 );
+
 
 // Parse JSON requests once.
 
