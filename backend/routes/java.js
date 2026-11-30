@@ -1,8 +1,9 @@
 
 const express = require("express");
 
-const { rateLimit } =
-  require("express-rate-limit");
+const {
+  rateLimit,
+} = require("express-rate-limit");
 
 const {
   executeJava,
@@ -11,10 +12,11 @@ const {
 
 const router = express.Router();
 
-// ========================================
-// JAVA RATE LIMITER
-// ========================================
+const MAX_CODE = 20000;
 
+const MAX_STDIN = 5000;
+
+// JAVA RATE LIMITER
 const javaLimiter = rateLimit({
   windowMs: 60 * 1000,
 
@@ -29,17 +31,17 @@ const javaLimiter = rateLimit({
       success: false,
 
       error:
-        "Too many Java requests. Please wait one minute.",
+        "Too many Java requests. " +
+        "Please wait one minute.",
     });
   },
 });
 
+// Prevent simultaneous provider executions.
+
 let executionInProgress = false;
 
-// ========================================
 // JAVA EXECUTION ENDPOINT
-// ========================================
-
 router.post(
   "/execute",
 
@@ -56,7 +58,7 @@ router.post(
       stdin = "",
     } = req.body || {};
 
-    // Validate source code.
+    // VALIDATE SOURCE CODE
 
     if (
       typeof code !== "string" ||
@@ -65,62 +67,107 @@ router.post(
       return res.status(400).json({
         success: false,
 
-        error: "Java source code is required.",
+        error:
+          "Java source code is required.",
       });
     }
 
-    if (code.length > 20000) {
+    if (code.length > MAX_CODE) {
       return res.status(400).json({
         success: false,
 
         error:
-          "Java source code cannot exceed 20000 characters.",
+          `Java source code cannot exceed ${MAX_CODE} characters.`,
       });
     }
 
-    // Validate standard input.
+    // VALIDATE STANDARD INPUT
 
-    if (
-      typeof stdin !== "string" ||
-      stdin.length > 5000
-    ) {
+    if (typeof stdin !== "string") {
       return res.status(400).json({
         success: false,
 
         error:
-          "Standard input cannot exceed 5000 characters.",
+          "Standard input must be text.",
       });
     }
 
-    // Prevent simultaneous Java requests.
+    if (stdin.length > MAX_STDIN) {
+      return res.status(400).json({
+        success: false,
+
+        error:
+          `Standard input cannot exceed ${MAX_STDIN} characters.`,
+      });
+    }
+
+    // Normalize Windows line endings.
+    // Preserve whitespace and input content.
+
+    const normalizedInput = stdin.replace(
+      /\r\n?/g,
+      "\n"
+    );
+
+    // ====================================
+    // CONCURRENCY PROTECTION
+    // ====================================
 
     if (executionInProgress) {
       return res.status(429).json({
         success: false,
 
         error:
-          "Another Java program is running. Please try again shortly.",
+          "Another Java program is running. " +
+          "Please try again shortly.",
       });
     }
 
     executionInProgress = true;
 
     try {
+      // EXECUTE THROUGH JDOODLE
+
       const result = await executeJava(
         code,
-        stdin
+        normalizedInput
       );
+
+      // The browser may have cancelled
+      // while remote execution continued.
+
+      if (
+        res.destroyed ||
+        res.writableEnded
+      ) {
+        return;
+      }
 
       return res.status(200).json(result);
 
     } catch (error) {
-      if (error instanceof JDoodleError) {
-        return res.status(error.status).json({
-          success: false,
-
-          error: error.message,
-        });
+      if (
+        res.destroyed ||
+        res.writableEnded
+      ) {
+        return;
       }
+
+      // Known provider errors.
+
+      if (error instanceof JDoodleError) {
+        return res
+          .status(error.status)
+          .json({
+            success: false,
+
+            error: error.message,
+          });
+      }
+
+      // Unexpected errors.
+      // Do not expose credentials or
+      // internal provider request details.
 
       console.error(
         "Java execution service failed."
@@ -129,7 +176,8 @@ router.post(
       return res.status(500).json({
         success: false,
 
-        error: "Java execution failed.",
+        error:
+          "Java execution failed unexpectedly.",
       });
 
     } finally {
@@ -137,9 +185,5 @@ router.post(
     }
   }
 );
-
-// ========================================
-// COMMONJS EXPORT
-// ========================================
 
 module.exports = router;
