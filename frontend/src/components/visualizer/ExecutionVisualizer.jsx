@@ -17,7 +17,6 @@ import {
   Boxes,
   Layers,
   Terminal,
-  Repeat,
   AlertCircle,
   CheckCircle2,
   ChevronDown,
@@ -406,6 +405,9 @@ function VariableInspector({
 
                 <td>
                   <code>
+                    {previousMap.has(variable.name) && changed(variable) && (
+                      <>{formatValue(previousMap.get(variable.name))} → </>
+                    )}
                     {formatValue(variable.data)}
                   </code>
 
@@ -453,7 +455,7 @@ function VariableInspector({
 function eventLabel(event) {
   const labels = {
     call: "Entering function",
-    line: "Before executing line",
+    line: "This line runs next",
     after: "After executing statement or block",
     caught: "Entered exception handler",
     return: "Return value recorded",
@@ -860,7 +862,7 @@ export default function ExecutionVisualizer({
               <div className="viz-playback">
                 <div className="viz-timeline-label">
                   <strong>
-                    Step {stepIndex + 1} / {totalSteps}
+                    Step {stepIndex + 1} of {totalSteps}
                   </strong>
 
                   <span>
@@ -917,7 +919,7 @@ export default function ExecutionVisualizer({
                       goToStep(stepIndex - 1)
                     }
                   >
-                    <SkipBack size={17} />
+                    <SkipBack size={17} /> Previous step
                   </button>
 
                   <button
@@ -957,7 +959,7 @@ export default function ExecutionVisualizer({
                       goToStep(stepIndex + 1)
                     }
                   >
-                    <SkipForward size={17} />
+                    <SkipForward size={17} /> Next step
                   </button>
 
                   <select
@@ -1210,12 +1212,8 @@ export default function ExecutionVisualizer({
 
                 {/* LOOPS */}
 
-                <section className="viz-section">
-                  <h3>
-                    <Repeat size={17} />
-
-                    Line execution counts
-                  </h3>
+                <details className="viz-section">
+                  <summary>Line execution counts</summary>
 
                   <p className="viz-muted">
                     Recorded line visits reveal
@@ -1248,7 +1246,7 @@ export default function ExecutionVisualizer({
                       </span>
                     )}
                   </div>
-                </section>
+                </details>
 
                 {/* OUTPUT */}
 
