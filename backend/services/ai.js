@@ -108,4 +108,57 @@ ${JSON.stringify(code)}
   return explanation;
 }
 
-module.exports = { explainCode };
+async function chatWithMentor(language, messages) {
+  const languageName = {
+    python: "Python",
+    node: "JavaScript (Node.js)",
+    c: "C",
+    cpp: "C++",
+    java: "Java",
+  }[language];
+
+  const instructions = `
+You are the Coding Mentor inside SmartCompiler.
+The student is using ${languageName}.
+
+Help with programming questions and problem solving.
+Use simple language and answer the student's specific question.
+
+When the student asks for a hint, give one useful hint and stop.
+When they ask for a solution, explain the approach first,
+then give runnable code in the selected language.
+Use a small example when it helps explain the logic.
+For algorithm questions, explain time and space complexity briefly.
+For follow-up questions, use the earlier conversation.
+If the student explicitly asks for another language, use that language.
+If the question is unrelated to programming, briefly redirect to coding.
+`.trim();
+
+  const response = await axios.post(
+    GROQ_API_URL,
+    {
+      model: process.env.GROQ_MODEL || "openai/gpt-oss-120b",
+      messages: [
+        { role: "system", content: instructions },
+        ...messages,
+      ],
+      max_completion_tokens: 4096,
+    },
+    {
+      timeout: 45000,
+      headers: {
+        Authorization: `Bearer ${process.env.GROQ_API_KEY}`,
+      },
+    }
+  );
+
+  const answer = response.data.choices?.[0]?.message?.content;
+
+  if (typeof answer !== "string" || !answer.trim()) {
+    throw new Error("The mentor returned an empty answer.");
+  }
+
+  return answer.trim();
+}
+
+module.exports = { explainCode, chatWithMentor };

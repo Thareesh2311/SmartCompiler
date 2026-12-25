@@ -10,7 +10,7 @@ const cors = require("cors");
 const helmet = require("helmet");
 const { rateLimit } = require("express-rate-limit");
 
-const { explainCode } = require("./services/ai");
+const { explainCode , chatWithMentor } = require("./services/ai");
 const javaRoutes = require("./routes/java");
 
 const app = express();
@@ -273,6 +273,78 @@ app.get("/api/health", (req, res) => {
 app.use("/api/java", javaRoutes);
 app.use("/api/java", javaRoutes);
 app.use("/api/debug", debugRoutes);
+app.post("/api/ai/chat", aiLimiter, async (req, res) => {
+  res.setHeader("Cache-Control", "no-store");
+
+  const { language, messages } = req.body || {};
+
+  if (!SUPPORTED_LANGUAGES.has(language)) {
+    return res.status(400).json({
+      success: false,
+      error: "Select a supported programming language.",
+    });
+  }
+
+  // Keep up to five earlier exchanges plus the current question.
+  if (!Array.isArray(messages) || messages.length < 1 || messages.length > 11) {
+    return res.status(400).json({
+      success: false,
+      error: "Send between 1 and 11 conversation messages.",
+    });
+  }
+
+  const conversation = [];
+
+  for (const [index, message] of messages.entries()) {
+    const expectedRole = index % 2 === 0 ? "user" : "assistant";
+
+    if (
+      message?.role !== expectedRole ||
+      typeof message.content !== "string" ||
+      !message.content.trim()
+    ) {
+      return res.status(400).json({
+        success: false,
+        error: "Send alternating user and assistant messages with text.",
+      });
+    }
+
+    conversation.push({
+      role: expectedRole,
+      content: message.content.trim(),
+    });
+  }
+
+  if (conversation.at(-1).role !== "user") {
+    return res.status(400).json({
+      success: false,
+      error: "The last message must be the student's question.",
+    });
+  }
+
+  if (activeRequests >= MAX_ACTIVE_REQUESTS) {
+    return res.status(503).json({
+      success: false,
+      error: "The AI assistant is busy. Try again shortly.",
+    });
+  }
+
+  activeRequests++;
+
+  try {
+    const answer = await chatWithMentor(language, conversation);
+    return res.json({ success: true, answer });
+  } catch (error) {
+    console.error("[Coding Mentor]", error.code, error.response?.status);
+
+    return res.status(502).json({
+      success: false,
+      error: "The mentor could not answer right now. Please try again.",
+    });
+  } finally {
+    activeRequests--;
+  }
+});
 
 // ========================================
 // AI EXPLANATION ROUTE

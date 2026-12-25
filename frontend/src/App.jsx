@@ -1,4 +1,4 @@
-
+import CodingMentor from "./components/CodingMentor";
 import {
   useState,
   useEffect,
@@ -2321,6 +2321,12 @@ function App() {
       running: explainLoading,
     },
     {
+      id: "mentor",
+      label: "Coding Mentor",
+      icon: Sparkles,
+      running: false,
+    },
+    {
       id: "debug",
       label: "Debug",
       icon: Bug,
@@ -2765,7 +2771,7 @@ function App() {
                 <span>
                   {traceLoading
                     ? "Stop trace"
-                    : "Visualize"}
+                    : "Visualize code"}
                 </span>
               </button>
 
@@ -3421,6 +3427,29 @@ function App() {
                     </div>
                   </div>
                 )}
+
+                {/* CODING MENTOR */}
+
+                <div
+                  hidden={rightTab !== "mentor"}
+                  style={panelStyle("mentor")}
+                >
+                 <CodingMentor
+                  apiUrl={API_URL}
+                  language={language}
+                  getSelectedCode={() => {
+                    const editor = editorRef.current;
+                    const model = editor?.getModel();
+                    const selection = editor?.getSelection();
+
+                    if (!model || !selection || selection.isEmpty()) {
+                      return "";
+                    }
+
+                    return model.getValueInRange(selection);
+                  }}
+                />
+                </div>
 
                 {/* DEBUG ASSISTANT */}
 
