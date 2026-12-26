@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import "./CodingMentor.css";
+import ReactMarkdown from "react-markdown";
+import remarkGfm from "remark-gfm";
 
 const MAX_QUESTION_LENGTH = 4000;
 const MAX_HISTORY_MESSAGES = 10;
@@ -38,74 +40,41 @@ function MentorCodeBlock({ language, code }) {
 }
 
 function MentorAnswer({ text }) {
-  const parts = [];
-  const lines = text.split(/\r?\n/);
-  let prose = [];
-  let code = [];
-  let fence = "";
-  let language = "";
+  return (
+    <div className="mentor-markdown">
+      <ReactMarkdown
+        remarkPlugins={[remarkGfm]}
+        components={{
+          table({ children }) {
+            return (
+              <div
+                className="mentor-table-scroll"
+                role="region"
+                aria-label="Answer table"
+                tabIndex={0}
+              >
+                <table>{children}</table>
+              </div>
+            );
+          },
 
-  function addProse() {
-    const paragraph = prose.join("\n").trim();
+          pre({ children }) {
+            // Markdown puts each fenced block inside <pre><code>.
+            const codeElement = children;
+            const languageClass = codeElement?.props?.className || "";
+            const language = languageClass.replace(/^language-/, "");
+            const code = String(codeElement?.props?.children ?? "")
+              .replace(/\n$/, "");
 
-    if (paragraph) {
-      parts.push(
-        <div className="mentor-prose" key={parts.length}>
-          {paragraph}
-        </div>
-      );
-    }
-
-    prose = [];
-  }
-
-  function addCode() {
-    parts.push(
-      <MentorCodeBlock
-        key={parts.length}
-        language={language}
-        code={code.join("\n")}
-      />
-    );
-
-    code = [];
-    fence = "";
-    language = "";
-  }
-
-  for (const line of lines) {
-    if (fence) {
-      const closing = line.match(/^\s*(`{3,})\s*$/);
-
-      if (closing && closing[1].length >= fence.length) {
-        addCode();
-      } else {
-        code.push(line);
-      }
-
-      continue;
-    }
-
-    const opening = line.match(/^\s*(`{3,})([^`]*)$/);
-
-    if (opening) {
-      addProse();
-      fence = opening[1];
-      language = opening[2].trim();
-    } else {
-      prose.push(line);
-    }
-  }
-
-  if (fence) {
-    addCode();
-  } else {
-    addProse();
-  }
-
-  return <>{parts}</>;
+            return <MentorCodeBlock language={language} code={code} />;
+          },
+        }}
+      >
+        {text}
+      </ReactMarkdown>
+    </div>
+  );
 }
-
 export default function CodingMentor({
   apiUrl,
   language,
